@@ -17,7 +17,7 @@ Built with Go, [Bubbletea v2](https://charm.land/bubbletea), and [Lipgloss v2](h
 Every tag publishes signed `tar.gz` / `zip` archives for **linux, darwin and windows × amd64 and arm64**, plus a `checksums.txt`, a cosign signature over it, and a per-archive SBOM — see [Releases](https://github.com/stxkxs/mkt/releases).
 
 ```sh
-VERSION=0.3.0            # a tag from Releases, without the leading v
+VERSION=0.4.0            # a tag from Releases, without the leading v
 OS=darwin ARCH=arm64     # linux|darwin|windows × amd64|arm64
 BASE=https://github.com/stxkxs/mkt/releases/download/v$VERSION
 
