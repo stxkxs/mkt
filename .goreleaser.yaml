@@ -49,16 +49,15 @@ sboms:
   - artifacts: archive
 
 # Keyless (OIDC) signature over the checksums file via cosign — verifiable
-# with `cosign verify-blob --certificate checksums.txt.pem
-# --signature checksums.txt.sig checksums.txt`.
+# with `cosign verify-blob --bundle checksums.txt.sigstore.json checksums.txt`.
+# Cosign v3 defaults to the protobuf bundle and refuses the split
+# --output-certificate / --output-signature pair without --bundle.
 signs:
   - cmd: cosign
-    certificate: '${artifact}.pem'
-    signature: '${artifact}.sig'
+    signature: '${artifact}.sigstore.json'
     args:
       - sign-blob
-      - '--output-certificate=${certificate}'
-      - '--output-signature=${signature}'
+      - '--bundle=${signature}'
       - '${artifact}'
       - '--yes'
     artifacts: checksum
