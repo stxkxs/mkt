@@ -6,8 +6,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## Unreleased
 
-**The minimum Go version is 1.27.4.** It is the first 1.27 release without
-GO-2026-6859 (net/http) and GO-2026-6809 (crypto/x509), both of which
+**The minimum Go version is 1.27.5.** It is the first 1.27 release without
+GO-2026-7049 (net/http) and GO-2026-7038 (encoding/json), both of which
 govulncheck reaches from called code.
 
 ### Behavioral changes
