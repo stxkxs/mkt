@@ -14,7 +14,7 @@ Built with Go, [Bubbletea v2](https://charm.land/bubbletea), and [Lipgloss v2](h
 
 ### Download a release binary
 
-Every tag publishes signed `tar.gz` / `zip` archives for **linux, darwin and windows × amd64 and arm64**, plus a `checksums.txt`, a cosign signature over it, and a per-archive SBOM — see [Releases](https://github.com/stxkxs/mkt/releases).
+Every tag publishes signed `tar.gz` / `zip` archives for **linux, darwin and windows × amd64 and arm64**, plus a `checksums.txt`, a Sigstore bundle over it, and a per-archive SBOM — see [Releases](https://github.com/stxkxs/mkt/releases).
 
 ```sh
 VERSION=0.4.0            # a tag from Releases, without the leading v
@@ -32,12 +32,10 @@ sudo install -m755 mkt /usr/local/bin/mkt
 The checksums file is signed keyless (Sigstore/OIDC) by the release workflow. To verify the signature rather than just the digest:
 
 ```sh
-curl -sSLO $BASE/checksums.txt.sig
-curl -sSLO $BASE/checksums.txt.pem
+curl -sSLO $BASE/checksums.txt.sigstore.json
 
 cosign verify-blob checksums.txt \
-  --certificate checksums.txt.pem \
-  --signature checksums.txt.sig \
+  --bundle checksums.txt.sigstore.json \
   --certificate-identity-regexp '^https://github.com/stxkxs/mkt/\.github/workflows/release\.yml@refs/tags/v' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```

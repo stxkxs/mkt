@@ -84,6 +84,9 @@ govulncheck reaches from called code.
   `-$1,250.00` rather than `$-1250.00`.
 - The coverage gate's total floor is 85%, and it fails when a listed
   trust-boundary file has an unrun statement.
+- The checksums file is signed as a Sigstore bundle
+  (`checksums.txt.sigstore.json`). Cosign v3 refuses the split
+  `--output-certificate` / `--output-signature` pair.
 
 ### Fixed
 
