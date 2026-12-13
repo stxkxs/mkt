@@ -54,7 +54,7 @@ go install github.com/stxkxs/mkt@latest
 
 ### Build from source
 
-Requires the Go version on the `go` line of `go.mod` (1.27.4) or newer, and [Task](https://taskfile.dev) (`brew install go-task` or `go install github.com/go-task/task/v3/cmd/task@latest`).
+Requires the Go version on the `go` line of `go.mod` (1.27.5) or newer, and [Task](https://taskfile.dev) (`brew install go-task` or `go install github.com/go-task/task/v3/cmd/task@latest`).
 
 ```sh
 git clone https://github.com/stxkxs/mkt.git
