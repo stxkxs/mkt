@@ -6,12 +6,28 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## Unreleased
 
+## v0.4.0 — 2026-12-13
+
+A chrome and trust-boundary pass. Help, selection, typed input and the
+status bar fit the frame; MCP tools declare their output contracts and
+every call is bounded; `mkt serve` refuses optioned authorized keys and
+`--listen` fails when it cannot bind.
+
 **The minimum Go version is 1.27.5.** It is the first 1.27 release without
 GO-2026-7049 (net/http) and GO-2026-7038 (encoding/json), both of which
 govulncheck reaches from called code.
 
 ### Behavioral changes
 
+- **The default theme is `auto`.** At start the app asks the terminal for
+  its background color and applies Catppuccin Latte on a light reply and
+  Tokyonight on a dark one, or when the terminal does not answer. A theme
+  named in config, or picked with `T` or `:theme`, is kept. Under
+  `mkt serve` the theme is process-wide, so a shared app never follows a
+  guest's terminal and `auto` reads as Tokyonight.
+- **On Heatmap and Correlation, the arrow keys move the cursor inside the
+  grid.** They previously switched tabs. `tab` / `shift+tab` still switch
+  tabs on every tab.
 - **`query_history` refuses a `limit` outside 1–1000.** A larger value was
   silently clamped to 1000 and a zero or negative one became 30, so the
   caller received a different number of bars than it asked for. The input
@@ -32,6 +48,42 @@ govulncheck reaches from called code.
   so such a key was admitted with none of its restrictions. An inline
   `serve.authorized_keys` entry with options is a startup error; optioned
   lines in `serve.authorized_keys_file` are skipped and counted in the log.
+
+### Added
+
+- `SECURITY.md` (private vulnerability reporting) and
+  `docs/threat-model.md`, which lists each input surface, its attacker and
+  the control in the code that answers it.
+- `task install` and `task vuln`.
+- `mkt mcp` tools declare a `title` and an `outputSchema` in `tools/list`,
+  and `get_portfolio` carries the read-only annotations the other tools
+  already had.
+- `mkt mcp` negotiates the protocol revision: a client asking for
+  2025-06-18 or 2025-03-26 gets that revision, any other request gets
+  2025-06-18.
+- Each MCP `tools/call` runs under a 30-second deadline. A call that
+  overruns returns `isError` naming the timeout instead of holding every
+  later request, `ping` included, behind it.
+- MCP argument errors name what to send: a bad `symbol` lists the accepted
+  forms, and an unknown portfolio lists the configured names.
+- `mkt_alert_notify_drops_total` and `mkt_alert_notify_failures_total` on
+  `/metrics`: notifications discarded before delivery, and deliveries a
+  destination refused or timed out on.
+
+### Changed
+
+- Help text is wrapped, reworded shorter, or dropped whole, never cut
+  mid-word. The `?` card scrolls when it is taller than the frame, and
+  opens over the full-screen chart, the comparison chart and the detail
+  panel.
+- Every loading view uses one spinner line that runs while it shows and
+  stops when the data lands, so an idle frame is never repainted.
+- Prices, percentage changes and money amounts share `FormatPrice`,
+  `SignedPct` and `Money` / `SignedMoney`, so a sub-dollar coin keeps its
+  tick digits, a heatmap gain carries its "+", and a portfolio loss reads
+  `-$1,250.00` rather than `$-1250.00`.
+- The coverage gate's total floor is 85%, and it fails when a listed
+  trust-boundary file has an unrun statement.
 
 ### Fixed
 
@@ -69,33 +121,32 @@ govulncheck reaches from called code.
   output; escape sequences in an upstream error page reached the terminal.
 - `mkt_webhook_rejected_total` counts a webhook refused for its token, as
   its description states.
-
 - `/readyz` answers its 503 with `Content-Type: application/json`; the header
   was set after the status line and dropped.
 - Equity-mark and alert-save failures during the dashboard go to `mkt.log`
   through the standard logger instead of being drawn over the TUI frame.
 - Shutting down the `--listen` server is bounded at five seconds.
+- Selected rows keep a full-width highlight band; each cell's SGR reset
+  had cleared the row background after the first glyph, leaving only the
+  gutter marker.
+- The command palette and the watchlist search insert the key's text
+  rather than its name, so a space is a space and `j` / `k` type in the
+  search.
+- The status bar is one row at every width: it sheds disconnect reasons,
+  then the theme name, the search query, provider names, the data age and
+  the alert count until it fits, and keeps `?:help`. The data age advances
+  on a one-second clock, compact (`15s`, `2m`, `3h`), and follows the
+  newest quote.
+- A disconnected provider shows its reduced error cause when there is
+  room.
+- The full-screen chart's title keeps the hints that fit, the indicator
+  menu wraps, and the load error is clipped to the width.
+- Macro rows are clipped to the content width.
+- Heatmap color steps are symmetric about zero: a move and its opposite
+  sit the same number of steps from neutral, and moves under 0.625% share
+  the neutral tile.
 
-### Added
-
-- `SECURITY.md` (private vulnerability reporting) and
-  `docs/threat-model.md`, which lists each input surface, its attacker and
-  the control in the code that answers it.
-- `task install` and `task vuln`.
-- `mkt mcp` tools declare a `title` and an `outputSchema` in `tools/list`,
-  and `get_portfolio` carries the read-only annotations the other tools
-  already had.
-- `mkt mcp` negotiates the protocol revision: a client asking for
-  2025-06-18 or 2025-03-26 gets that revision, any other request gets
-  2025-06-18.
-- Each MCP `tools/call` runs under a 30-second deadline. A call that
-  overruns returns `isError` naming the timeout instead of holding every
-  later request, `ping` included, behind it.
-- MCP argument errors name what to send: a bad `symbol` lists the accepted
-  forms, and an unknown portfolio lists the configured names.
-- `mkt_alert_notify_drops_total` and `mkt_alert_notify_failures_total` on
-  `/metrics`: notifications discarded before delivery, and deliveries a
-  destination refused or timed out on.
+---
 
 ## v0.3.0 — 2026-09-19
 
