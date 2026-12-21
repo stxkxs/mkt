@@ -49,7 +49,7 @@ jobs:
           distribution: goreleaser
           # Pinned so a release is built by the goreleaser the tree was
           # last verified with; Renovate proposes the next one.
-          version: v2.20.5
+          version: v2.20.6
           args: release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
